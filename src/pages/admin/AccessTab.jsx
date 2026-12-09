@@ -98,7 +98,7 @@ export default function AccessTab() {
                       title={!m.enabled ? 'Modul ist global deaktiviert' : undefined}
                       className={cn('mx-auto flex h-8 w-8 items-center justify-center rounded-lg transition-colors',
                         !m.enabled ? 'cursor-not-allowed bg-canvas text-ink-faint'
-                          : on ? 'bg-pine-600 text-white hover:bg-pine-700' : 'border border-dashed border-line-strong text-ink-faint hover:border-danger-500 hover:text-danger-500')}
+                          : on ? 'btn-gold' : 'border border-dashed border-line-strong text-ink-faint hover:border-danger-500 hover:text-danger-500')}
                     >
                       {on ? <Check className="h-4 w-4" /> : <Minus className="h-4 w-4" />}
                     </button>

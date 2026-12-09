@@ -63,7 +63,7 @@ export default function CalendarPage() {
       <div className="grid gap-5 xl:grid-cols-[1fr_22rem]">
         <section className="panel overflow-hidden">
           <div className="flex items-center justify-between px-4 py-3 sm:px-5">
-            <h2 className="text-xl font-semibold">{fmt(month, 'MMMM yyyy')}</h2>
+            <h2 className="font-display text-2xl">{fmt(month, 'MMMM yyyy')}</h2>
             <div className="flex items-center gap-1">
               <Button variant="ghost" size="sm" onClick={() => { const t = startOfDay(new Date()); setMonth(startOfMonth(t)); setSelected(t) }}>Heute</Button>
               <IconButton icon={ChevronLeft} label="Vorheriger Monat" onClick={() => setMonth(subMonths(month, 1))} />
@@ -95,8 +95,8 @@ export default function CalendarPage() {
                 >
                   <span className={cn(
                     'flex h-6 w-6 items-center justify-center self-center rounded-full text-[0.8125rem] tabular-nums sm:self-start',
-                    isToday(day) && 'bg-honey-300 font-semibold text-ink',
-                    sel && !isToday(day) && 'bg-pine-600 font-semibold text-white',
+                    isToday(day) && 'btn-gold font-semibold',
+                    sel && !isToday(day) && 'bg-pine-200 font-semibold text-pine-800',
                   )}>{fmt(day, 'd')}</span>
 
                   {/* Abwesenheiten als farbige Balken */}
@@ -131,7 +131,7 @@ export default function CalendarPage() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-ink-muted">{fmt(selected, 'EEEE')}</p>
-              <h2 className="text-2xl font-semibold">{fmt(selected, 'd. MMMM')}</h2>
+              <h2 className="font-display text-3xl">{fmt(selected, 'd. MMMM')}</h2>
             </div>
             <IconButton icon={Plus} label="Termin an diesem Tag" onClick={() => setModal({ open: true, event: null, date: selected })} />
           </div>

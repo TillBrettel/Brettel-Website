@@ -123,12 +123,12 @@ function ShoppingWidget({ className }) {
       <form onSubmit={add} className="mb-3 flex gap-2">
         <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Schnell ergänzen …" aria-label="Zur Einkaufsliste hinzufügen"
           className="field-base h-9 py-0 text-sm" />
-        <button type="submit" aria-label="Hinzufügen" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-pine-600 text-white hover:bg-pine-700"><Plus className="h-4 w-4" /></button>
+        <button type="submit" aria-label="Hinzufügen" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl btn-gold"><Plus className="h-4 w-4" /></button>
       </form>
       {items.length === 0 ? <Empty>Alles da.</Empty> : (
         <ul className="flex flex-wrap gap-1.5">
           {items.slice(0, 12).map((i) => (
-            <li key={i.id} className="rounded-full bg-canvas px-2.5 py-1 text-sm">
+            <li key={i.id} className="rounded-full border border-line bg-white/[0.03] px-2.5 py-1 text-sm">
               {i.name}{i.quantity != null && <span className="text-ink-muted"> {formatQty(i.quantity)} {i.unit}</span>}
             </li>
           ))}

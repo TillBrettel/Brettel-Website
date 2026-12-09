@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { supabase } from '../lib/supabase'
+import { memberColor } from '../lib/utils'
 
 const AuthContext = createContext(null)
 
@@ -26,7 +27,7 @@ export function AuthProvider({ children }) {
       .eq('id', userId)
       .maybeSingle()
     setProfileError(error ?? (data ? null : new Error('Zu deinem Konto gibt es kein Profil.')))
-    setProfile(data)
+    setProfile(data ? { ...data, color: memberColor(data.color) } : null)
     setLoadingProfile(false)
   }, [userId])
 

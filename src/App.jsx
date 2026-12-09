@@ -11,6 +11,7 @@ import { isConfigured } from './lib/supabase'
 import { Button, ErrorState } from './components/ui'
 import LoginPage from './pages/auth/LoginPage'
 import SetupPage from './pages/SetupPage'
+import ResetPasswordPage from './pages/auth/ResetPasswordPage'
 
 const AdminPage = lazy(() => import('./pages/admin/AdminPage'))
 const ProfilePage = lazy(() => import('./pages/settings/ProfilePage'))
@@ -62,6 +63,7 @@ export default function App() {
             <Routes>
               <Route path="/login" element={<RedirectIfAuthed><LoginPage /></RedirectIfAuthed>} />
               <Route path="/registrieren" element={<Navigate to="/login" replace />} />
+              <Route path="/passwort-neu" element={<ResetPasswordPage />} />
               <Route path="/*" element={<RequireAuth><AuthedApp /></RequireAuth>} />
             </Routes>
           </Suspense>

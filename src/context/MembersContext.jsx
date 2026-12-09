@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from './AuthContext'
+import { memberColor } from '../lib/utils'
 
 const MembersContext = createContext(null)
 
@@ -27,7 +28,7 @@ export function MembersProvider({ children }) {
         const { data: signed } = await supabase.storage.from('avatars').createSignedUrls(paths, 60 * 60)
         urls = Object.fromEntries((signed ?? []).map((s) => [s.path, s.signedUrl]))
       }
-      setMembers(data.map((m) => ({ ...m, avatar_url: m.avatar_path ? urls[m.avatar_path] : null })))
+      setMembers(data.map((m) => ({ ...m, color: memberColor(m.color), avatar_url: m.avatar_path ? urls[m.avatar_path] : null })))
     }
     setLoading(false)
   }, [profile])

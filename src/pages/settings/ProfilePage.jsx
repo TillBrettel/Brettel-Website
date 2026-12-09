@@ -73,7 +73,7 @@ export default function ProfilePage() {
             <div className="relative">
               <Avatar member={{ ...me, color: form.color, display_name: form.display_name }} size={80} />
               <button type="button" onClick={() => fileRef.current?.click()} aria-label="Profilbild ändern"
-                className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full bg-ink text-white ring-4 ring-surface hover:bg-ink-soft">
+                className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full btn-gold ring-4 ring-surface">
                 <Camera className="h-4 w-4" />
               </button>
               <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => { uploadAvatar(e.target.files[0]); e.target.value = '' }} />

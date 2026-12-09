@@ -1,50 +1,88 @@
-// Zweigeteilte Login-Fläche: links das Farbmosaik der Familie, rechts das Formular.
-const TILES = [
-  { c: '#2F5D50', s: 'col-span-2 row-span-2', t: 'Kalender' },
-  { c: '#F1C766', s: '', t: '' },
-  { c: '#C2577A', s: 'row-span-2', t: 'Aufgaben' },
-  { c: '#3F6FB5', s: '', t: '' },
-  { c: '#D98E2B', s: 'col-span-2', t: 'Einkauf' },
-  { c: '#9BC2B2', s: '', t: '' },
-  { c: '#7A5BB0', s: '', t: '' },
-  { c: '#3C705E', s: 'col-span-3', t: 'Essensplan' },
-  { c: '#E79AB2', s: '', t: '' },
+import { CalendarDays, CircleCheck, ShoppingCart, User, Users, UtensilsCrossed } from 'lucide-react'
+import Crest from '../../components/brand/Crest'
+import { FAMILY_NAME, TAGLINE } from '../../lib/brand'
+import { coin } from '../../lib/utils'
+
+// Vorschau-Karten auf der linken Seite (rein dekorativ)
+function PreviewCard({ title, icon: Icon, children }) {
+  return (
+    <div className="panel p-4">
+      <div className="mb-2 flex items-center justify-between">
+        <p className="font-semibold">{title}</p>
+        <Icon className="h-[18px] w-[18px] text-pine-500" strokeWidth={1.6} />
+      </div>
+      <div className="text-sm leading-6 text-ink-soft">{children}</div>
+    </div>
+  )
+}
+
+const COINS = [
+  { c: '#C9A75E', icon: User },
+  { c: '#B9BEC6', icon: Users },
+  { c: '#B47C56', icon: User },
+  { c: '#4A4B4F', icon: User },
 ]
 
-export default function AuthShell({ title, subtitle, children }) {
+export default function AuthShell({ children }) {
   return (
-    <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
-      <section className="relative hidden overflow-hidden bg-pine-800 p-12 text-white lg:flex lg:flex-col lg:justify-between">
+    <div className="grid min-h-screen lg:grid-cols-[1.15fr_1fr]">
+      {/* Linke Seite: Marke und Vorschau */}
+      <section className="hidden flex-col justify-between px-14 py-12 lg:flex xl:px-20">
         <div className="flex items-center gap-3">
-          <span className="grid h-9 w-9 grid-cols-2 gap-[3px] rounded-xl bg-white/10 p-[7px]">
-            {['#F1C766', '#9BC2B2', '#E79AB2', '#9DB7E2'].map((c) => <span key={c} className="rounded-full" style={{ background: c }} />)}
-          </span>
-          <span className="font-display text-lg font-semibold">Family OS</span>
+          <Crest size={30} />
+          <span className="font-display text-2xl font-semibold text-ink">{FAMILY_NAME}</span>
         </div>
 
-        <div className="grid h-[22rem] max-w-md grid-cols-4 grid-rows-4 gap-2.5" aria-hidden="true">
-          {TILES.map((tile, i) => (
-            <div key={i} className={`flex items-end rounded-2xl p-3 ${tile.s}`} style={{ background: tile.c }}>
-              {tile.t && <span className="font-display text-sm font-semibold text-white/90">{tile.t}</span>}
-            </div>
-          ))}
+        <div className="max-w-xl py-10">
+          <p className="gold-text font-display text-[4.25rem] font-semibold leading-none xl:text-[5rem]">{FAMILY_NAME}</p>
+          <p className="mt-4 text-xl text-ink-soft">{TAGLINE}</p>
+
+          <div className="mt-10 flex gap-4" aria-hidden="true">
+            {COINS.map(({ c, icon: Icon }, i) => (
+              <span key={i} className="flex h-14 w-14 items-center justify-center rounded-full"
+                style={{ background: coin(c), boxShadow: 'inset 0 1px 0 rgba(255,255,255,.5), inset 0 -3px 6px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.5)' }}>
+                <Icon className="h-6 w-6 text-night/70" strokeWidth={1.6} />
+              </span>
+            ))}
+          </div>
+
+          <div className="mt-14 grid max-w-lg grid-cols-2 gap-4" aria-hidden="true">
+            <PreviewCard title="Kalender" icon={CalendarDays}>
+              <p className="text-xs text-ink-muted">Heute:</p>
+              <p className="text-ink">Familientreffen</p>
+              <p className="mt-1 text-xs text-ink-muted">Morgen:</p>
+              <p className="text-ink">Wochenendausflug</p>
+            </PreviewCard>
+            <PreviewCard title="Aufgaben" icon={CircleCheck}>
+              <p>Getränke holen ✓</p>
+              <p>Müll rausbringen ✓</p>
+              <p>Blumen gießen</p>
+            </PreviewCard>
+            <PreviewCard title="Einkauf" icon={ShoppingCart}>
+              <p>Milch &amp; Brot</p>
+              <p>Obst &amp; Gemüse</p>
+              <p>Nudeln</p>
+            </PreviewCard>
+            <PreviewCard title="Essensplan" icon={UtensilsCrossed}>
+              <p className="text-xs text-ink-muted">Heute:</p>
+              <p className="text-ink">Pasta</p>
+              <p className="mt-1 text-xs text-ink-muted">Morgen:</p>
+              <p className="text-ink">Gemüsepfanne</p>
+            </PreviewCard>
+          </div>
         </div>
 
-        <div className="max-w-md">
-          <p className="font-display text-[2.5rem] font-semibold leading-[1.05]">
-            Ein Ort für alles, was unsere Familie organisiert.
-          </p>
-          <p className="mt-4 text-pine-100/80">
-            Termine, Aufgaben, Einkauf und Essen – jedes Mitglied mit eigenem Konto und eigener Farbe.
-          </p>
-        </div>
+        <span />
       </section>
 
+      {/* Rechte Seite: Anmeldekarte */}
       <section className="flex items-center justify-center px-5 py-12 sm:px-10">
-        <div className="w-full max-w-[24rem]">
-          <h1 className="text-[2rem] font-semibold leading-tight">{title}</h1>
-          {subtitle && <p className="mt-2 text-ink-muted">{subtitle}</p>}
-          <div className="mt-8">{children}</div>
+        <div className="panel w-full max-w-[26rem] rounded-3xl px-7 py-10 sm:px-10">
+          <div className="flex flex-col items-center text-center">
+            <Crest size={76} />
+            <h1 className="gold-text mt-5 text-[2.5rem] leading-none">{FAMILY_NAME}</h1>
+          </div>
+          {children}
         </div>
       </section>
     </div>

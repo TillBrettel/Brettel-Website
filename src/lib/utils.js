@@ -28,15 +28,38 @@ export function greeting(date = new Date()) {
 export const initials = (name = '') =>
   name.trim().split(/\s+/).slice(0, 2).map((p) => p[0]?.toUpperCase()).join('') || '?'
 
-/** Hex-Farbe aufhellen (für Flächen in Mitgliederfarbe) */
+/** Mitgliederfarbe als dunkle, leicht getönte Fläche (für Chips und Zeilen) */
 export function tint(hex, amount = 0.88) {
   const n = parseInt(hex.slice(1), 16)
-  const mix = (c) => Math.round(c + (255 - c) * amount)
-  const r = mix(n >> 16), g = mix((n >> 8) & 255), b = mix(n & 255)
-  return `rgb(${r}, ${g}, ${b})`
+  const base = [27, 25, 22] // surface
+  const strength = Math.max(0.12, (1 - amount) * 1.4)
+  const mix = (c, b) => Math.round(b + (c - b) * strength)
+  return `rgb(${mix(n >> 16, base[0])}, ${mix((n >> 8) & 255, base[1])}, ${mix(n & 255, base[2])})`
 }
 
-export const MEMBER_COLORS = ['#2F5D50', '#3F6FB5', '#C2577A', '#D98E2B', '#7A5BB0', '#2E8C9A', '#B5533F', '#5F7F2E']
+function shade(hex, f) {
+  const n = parseInt(hex.slice(1), 16)
+  const ch = (c) => Math.max(0, Math.min(255, Math.round(f > 0 ? c + (255 - c) * f : c * (1 + f))))
+  return `rgb(${ch(n >> 16)}, ${ch((n >> 8) & 255)}, ${ch(n & 255)})`
+}
+
+/** Metallische Münze in Mitgliederfarbe (Avatare) */
+export const coin = (hex) =>
+  `radial-gradient(circle at 32% 26%, ${shade(hex, 0.55)} 0%, ${hex} 45%, ${shade(hex, -0.45)} 100%)`
+
+// Metallische Töne: Gold, Silber, Bronze, Graphit, Rosé, Salbei, Stahlblau, Flieder
+export const MEMBER_COLORS = ['#C9A75E', '#B9BEC6', '#B47C56', '#7E8187', '#C48F8F', '#8FAE95', '#88A3C4', '#A88FB8']
+
+// Frühere Farbpalette (helles Design) → passender Metallton. So brauchen
+// bestehende Profile und Datenbank-Standardwerte keine Änderung.
+const LEGACY = ['#2F5D50', '#3F6FB5', '#C2577A', '#D98E2B', '#7A5BB0', '#2E8C9A', '#B5533F', '#5F7F2E']
+const EXTRA = { '#5B7DB1': '#88A3C4' }
+export function memberColor(hex) {
+  if (!hex) return MEMBER_COLORS[0]
+  const up = hex.toUpperCase()
+  const i = LEGACY.indexOf(up)
+  return i >= 0 ? MEMBER_COLORS[i] : EXTRA[up] ?? hex
+}
 
 /** Deutsch formatierte Mengen: 1.5 -> „1,5“ */
 export const formatQty = (q) =>

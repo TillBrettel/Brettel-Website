@@ -24,12 +24,12 @@ export function ToastProvider({ children }) {
       {children}
       <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[60] flex flex-col items-center gap-2 px-4 sm:bottom-6 sm:items-end sm:pr-6" aria-live="polite">
         {toasts.map((t) => (
-          <div key={t.id} className="pointer-events-auto flex w-full max-w-sm animate-rise items-start gap-3 rounded-xl bg-ink px-4 py-3 text-sm text-white shadow-pop">
+          <div key={t.id} className="pointer-events-auto flex w-full max-w-sm animate-rise items-start gap-3 rounded-xl border border-line-strong bg-surface px-4 py-3 text-sm text-ink shadow-pop">
             {t.type === 'error'
               ? <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#F3A49B]" />
-              : <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-pine-200" />}
+              : <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-pine-500" />}
             <p className="flex-1 leading-5">{t.message}</p>
-            <button onClick={() => dismiss(t.id)} className="text-white/60 hover:text-white" aria-label="Hinweis schließen">
+            <button onClick={() => dismiss(t.id)} className="text-ink-muted hover:text-ink" aria-label="Hinweis schließen">
               <X className="h-4 w-4" />
             </button>
           </div>

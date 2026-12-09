@@ -3,27 +3,54 @@
 @tailwind utilities;
 
 @layer base {
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
   body {
-    @apply bg-canvas text-ink font-sans antialiased;
+    @apply text-ink font-sans antialiased;
+    background-color: #11100E;
+    /* warmes Licht oben rechts, dunkle Ränder – wie im Entwurf */
+    background-image:
+      radial-gradient(1200px 700px at 85% -10%, rgba(201, 167, 94, 0.10), transparent 60%),
+      radial-gradient(900px 600px at -10% 110%, rgba(120, 96, 52, 0.08), transparent 60%),
+      linear-gradient(180deg, #151310 0%, #0F0E0C 100%);
+    background-attachment: fixed;
     font-feature-settings: 'ss01', 'cv11';
   }
-  h1, h2, h3, h4 { @apply font-display tracking-tight text-ink; }
+  /* Serife nur für große Titel – Karten- und Abschnittstitel bleiben serifenlos */
+  h1 { @apply font-display font-semibold tracking-tight text-ink; }
+  h2, h3, h4 { @apply font-sans font-semibold text-ink; }
   :focus-visible { @apply outline-none ring-2 ring-pine-500 ring-offset-2 ring-offset-canvas; }
-  ::selection { @apply bg-pine-100; }
-  input[type='date']::-webkit-calendar-picker-indicator,
-  input[type='time']::-webkit-calendar-picker-indicator { opacity: .55; cursor: pointer; }
+  ::selection { background: rgba(201, 167, 94, 0.35); }
 }
 
 @layer components {
-  .panel { @apply bg-surface rounded-2xl border border-line; }
-  .field-base {
-    @apply w-full rounded-xl border border-line-strong bg-surface px-3.5 py-2.5 text-[0.9375rem] text-ink
-           placeholder:text-ink-faint transition-colors
-           hover:border-ink-faint focus:border-pine-500 focus:outline-none focus:ring-4 focus:ring-pine-100
-           disabled:bg-canvas disabled:text-ink-muted;
+  /* Glas-Karte mit feinem Goldrand */
+  .panel {
+    @apply rounded-2xl border border-line-strong shadow-lift;
+    background: linear-gradient(180deg, rgba(255, 245, 220, 0.045), rgba(255, 245, 220, 0.015)), rgba(27, 25, 22, 0.72);
+    backdrop-filter: blur(14px);
   }
-  .scroll-thin { scrollbar-width: thin; scrollbar-color: #CBD3CF transparent; }
+  .field-base {
+    @apply w-full rounded-xl border border-line-strong bg-night/40 px-3.5 py-2.5 text-[0.9375rem] text-ink
+           placeholder:text-ink-faint transition-colors
+           hover:border-pine-400 focus:border-pine-500 focus:outline-none focus:ring-4 focus:ring-pine-500/15
+           disabled:opacity-60;
+  }
+  /* Goldene Schaltfläche */
+  .btn-gold {
+    color: #17140E;
+    background: linear-gradient(180deg, #E8CF94 0%, #CDAA62 55%, #B8924B 100%);
+    box-shadow: 0 1px 0 rgba(255, 248, 225, 0.55) inset, 0 -1px 0 rgba(90, 66, 24, 0.35) inset, 0 10px 26px -12px rgba(201, 167, 94, 0.6);
+  }
+  .btn-gold:hover { filter: brightness(1.06); }
+  .btn-gold:active { filter: brightness(0.95); }
+  .btn-gold:disabled { filter: grayscale(0.4) brightness(0.7); }
+  .gold-text {
+    background: linear-gradient(180deg, #F3E3BC 0%, #D6B670 60%, #B8924B 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .scroll-thin { scrollbar-width: thin; scrollbar-color: rgba(201, 167, 94, 0.3) transparent; }
 }
 
 @media (prefers-reduced-motion: reduce) {

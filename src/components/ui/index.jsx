@@ -2,15 +2,15 @@
 import { forwardRef, useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { AlertTriangle, Loader2, RotateCw, X } from 'lucide-react'
-import { cn, initials, tint } from '../../lib/utils'
+import { cn, coin, initials, tint } from '../../lib/utils'
 import { errorMessage } from '../../lib/errors'
 
 // ---------------------------------------------------------------- Button
 const BTN = {
-  primary: 'bg-pine-600 text-white hover:bg-pine-700 active:bg-pine-800 disabled:bg-pine-300',
-  secondary: 'bg-surface text-ink border border-line-strong hover:bg-canvas active:bg-line disabled:text-ink-faint',
+  primary: 'btn-gold font-semibold',
+  secondary: 'bg-white/[0.03] text-ink border border-line-strong hover:border-pine-400 hover:bg-white/[0.06] disabled:text-ink-faint',
   ghost: 'text-ink-soft hover:bg-ink/5 active:bg-ink/10 disabled:text-ink-faint',
-  danger: 'bg-danger-500 text-white hover:bg-danger-700 disabled:opacity-50',
+  danger: 'bg-danger-500 text-night font-semibold hover:brightness-110 disabled:opacity-50',
   'danger-ghost': 'text-danger-500 hover:bg-danger-50 disabled:opacity-50',
 }
 const SIZE = { sm: 'h-8 px-3 text-sm gap-1.5', md: 'h-10 px-4 text-[0.9375rem] gap-2', lg: 'h-12 px-5 text-base gap-2' }
@@ -108,11 +108,11 @@ export function Toggle({ checked, onChange, disabled, label, description, size =
         className={cn(
           'relative shrink-0 rounded-full transition-colors',
           sm ? 'h-5 w-9' : 'h-6 w-11',
-          checked ? 'bg-pine-600' : 'bg-line-strong',
+          checked ? 'bg-pine-500' : 'bg-white/15',
         )}
       >
         <span className={cn(
-          'absolute top-0.5 left-0.5 rounded-full bg-white shadow transition-transform',
+          'absolute top-0.5 left-0.5 rounded-full bg-ink shadow transition-transform',
           sm ? 'h-4 w-4' : 'h-5 w-5',
           checked && (sm ? 'translate-x-4' : 'translate-x-5'),
         )} />
@@ -144,7 +144,7 @@ export function CheckCircle({ checked, onChange, color = '#2F5D50', disabled, la
       style={{ borderColor: color, background: checked ? color : 'transparent' }}
     >
       {checked && (
-        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 animate-check text-white" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+        <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 animate-check text-night" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
           <path d="M3.5 8.5l3 3 6-7" />
         </svg>
       )}
@@ -174,8 +174,8 @@ export function Avatar({ member, size = 32, ring = false, className }) {
   return (
     <span
       title={member?.display_name}
-      className={cn('relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-display font-semibold', ring && 'ring-2 ring-surface', className)}
-      style={{ ...s, background: tint(color, 0.8), color }}
+      className={cn('relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-sans font-semibold text-night', ring && 'ring-2 ring-canvas', className)}
+      style={{ ...s, background: coin(color), boxShadow: 'inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 4px rgba(0,0,0,.25), 0 2px 8px rgba(0,0,0,.4)' }}
     >
       {member?.avatar_url
         ? <img src={member.avatar_url} alt="" className="h-full w-full object-cover" />
@@ -190,7 +190,7 @@ export function AvatarStack({ members, size = 26, max = 4 }) {
     <span className="flex -space-x-1.5">
       {shown.map((m) => <Avatar key={m.id} member={m} size={size} ring />)}
       {members.length > max && (
-        <span className="inline-flex items-center justify-center rounded-full bg-line text-2xs font-semibold text-ink-soft ring-2 ring-surface" style={{ width: size, height: size }}>
+        <span className="inline-flex items-center justify-center rounded-full bg-surface text-2xs font-semibold text-ink-soft ring-2 ring-canvas" style={{ width: size, height: size }}>
           +{members.length - max}
         </span>
       )}
@@ -222,7 +222,7 @@ export function EmptyState({ icon: Icon, title, text, action, className }) {
           <Icon className="h-6 w-6" />
         </span>
       )}
-      <h3 className="text-lg font-semibold">{title}</h3>
+      <h3 className="font-display text-2xl font-semibold">{title}</h3>
       {text && <p className="mt-1 max-w-sm text-sm text-ink-muted">{text}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>
@@ -246,7 +246,7 @@ export function PageHeader({ title, description, actions, children }) {
   return (
     <header className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        <h1 className="text-[1.75rem] font-semibold leading-tight sm:text-[2.125rem]">{title}</h1>
+        <h1 className="text-[2.25rem] leading-[1.05] sm:text-[2.75rem]">{title}</h1>
         {description && <p className="mt-1 text-[0.9375rem] text-ink-muted">{description}</p>}
         {children}
       </div>
@@ -266,7 +266,7 @@ export function Segmented({ value, onChange, options, className }) {
           onClick={() => onChange(o.value)}
           className={cn(
             'flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
-            value === o.value ? 'bg-surface text-ink shadow-sm' : 'text-ink-muted hover:text-ink',
+            value === o.value ? 'bg-pine-100 text-pine-700 ring-1 ring-line-strong' : 'text-ink-muted hover:text-ink',
           )}
         >
           {o.label}
@@ -295,17 +295,17 @@ export function Modal({ open, onClose, title, description, children, footer, siz
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6">
-      <div className="absolute inset-0 animate-fade-in bg-ink/40 backdrop-blur-[2px]" onClick={onClose} />
+      <div className="absolute inset-0 animate-fade-in bg-black/70 backdrop-blur-[3px]" onClick={onClose} />
       <div
         ref={ref}
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={cn('relative flex max-h-[92vh] w-full animate-rise flex-col rounded-t-3xl bg-surface shadow-pop sm:rounded-3xl', widths[size])}
+        className={cn('relative flex max-h-[92vh] w-full animate-rise flex-col rounded-t-3xl border border-line-strong bg-surface shadow-pop sm:rounded-3xl', widths[size])}
       >
         <div className="flex items-start justify-between gap-4 px-6 pb-2 pt-6">
           <div>
-            <h2 className="text-xl font-semibold">{title}</h2>
+            <h2 className="font-display text-2xl font-semibold">{title}</h2>
             {description && <p className="mt-1 text-sm text-ink-muted">{description}</p>}
           </div>
           <IconButton icon={X} label="Schließen" onClick={onClose} className="-mr-2 -mt-1" />
@@ -351,8 +351,8 @@ export function MemberPicker({ members, value, onChange, multiple = true }) {
           onClick={() => toggle(m.id)}
           aria-pressed={isOn(m.id)}
           className={cn('flex items-center gap-2 rounded-full border py-1 pl-1 pr-3 text-sm transition-colors',
-            isOn(m.id) ? 'border-transparent text-ink' : 'border-line-strong text-ink-muted hover:border-ink-faint')}
-          style={isOn(m.id) ? { background: tint(m.color, 0.82) } : undefined}
+            isOn(m.id) ? 'border-pine-400 text-ink' : 'border-line-strong text-ink-muted hover:border-pine-300')}
+          style={isOn(m.id) ? { background: tint(m.color, 0.75) } : undefined}
         >
           <Avatar member={m} size={24} />
           {m.display_name}

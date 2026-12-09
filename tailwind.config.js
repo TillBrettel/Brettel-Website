@@ -1,43 +1,48 @@
 /** @type {import('tailwindcss').Config} */
+// Dunkles Premium-Design: warmes Schwarz, Gold als einziger Akzent,
+// Serifenschrift für Titel. Die Token-Namen bleiben gleich, damit alle
+// Komponenten das Design automatisch übernehmen.
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        canvas: '#F2F4F3',      // kühler Nebel – Seitenhintergrund
-        surface: '#FFFFFF',
+        night: '#0C0B09',                       // tiefster Grund (Text auf Gold)
+        canvas: '#11100E',                      // Seitenhintergrund
+        surface: '#1B1916',                     // Karten, Eingabefelder, Dialoge
         ink: {
-          DEFAULT: '#18211E',   // Tinte mit Grünstich
-          soft: '#3D4743',
-          muted: '#6A7570',
-          faint: '#9AA39F',
+          DEFAULT: '#EFE7D6',                   // Elfenbein
+          soft: '#D2C8B4',
+          muted: '#9C9483',
+          faint: '#6E685C',
         },
-        line: { DEFAULT: '#E1E6E3', strong: '#CBD3CF' },
+        line: { DEFAULT: 'rgba(201, 167, 94, 0.16)', strong: 'rgba(201, 167, 94, 0.34)' },
+        // „pine“ ist die Akzentskala – jetzt Gold. 50–200 = dunkle Goldtöne für Flächen.
         pine: {
-          50: '#EEF4F1', 100: '#D8E6DF', 200: '#B2CDC0', 300: '#86AE9C',
-          400: '#5A8D79', 500: '#3C705E', 600: '#2F5D50', 700: '#24493F',
-          800: '#1C3931', 900: '#142923',
+          50: '#211D15', 100: '#2B2518', 200: '#463B22', 300: '#77643A', 400: '#A68A50',
+          500: '#C9A75E', 600: '#D3B36D', 700: '#E0C68C', 800: '#ECD9AC', 900: '#F6EACB',
         },
-        honey: { 100: '#FBF0D2', 300: '#F1C766', 500: '#D9A02B', 700: '#8F6511' },
-        danger: { 50: '#FCEEEC', 500: '#C8463A', 700: '#9A2F25' },
+        honey: { 100: '#2A2316', 300: '#E6C477', 500: '#D9A642', 700: '#E9CC86' },
+        danger: { 50: '#2B1714', 500: '#E07C6E', 700: '#F2A398' },
       },
       fontFamily: {
-        display: ['"Bricolage Grotesque"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Cormorant Garamond"', 'ui-serif', 'Georgia', 'serif'],
         sans: ['"Instrument Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         '2xs': ['0.6875rem', { lineHeight: '1rem' }],
       },
-      borderRadius: { xl: '0.875rem', '2xl': '1.25rem', '3xl': '1.75rem' },
+      borderRadius: { xl: '0.875rem', '2xl': '1.125rem', '3xl': '1.625rem' },
       boxShadow: {
-        lift: '0 1px 2px rgba(24,33,30,.04), 0 8px 24px -12px rgba(24,33,30,.18)',
-        pop: '0 24px 60px -20px rgba(20,41,35,.35)',
+        lift: '0 1px 0 rgba(255,236,190,.05) inset, 0 18px 40px -24px rgba(0,0,0,.9)',
+        pop: '0 1px 0 rgba(255,236,190,.08) inset, 0 30px 80px -20px rgba(0,0,0,.85)',
+        gold: '0 10px 30px -12px rgba(201,167,94,.55)',
       },
       keyframes: {
         'fade-in': { from: { opacity: 0 }, to: { opacity: 1 } },
-        'rise': { from: { opacity: 0, transform: 'translateY(6px) scale(.99)' }, to: { opacity: 1, transform: 'none' } },
+        rise: { from: { opacity: 0, transform: 'translateY(6px) scale(.99)' }, to: { opacity: 1, transform: 'none' } },
         'slide-in': { from: { transform: 'translateX(-100%)' }, to: { transform: 'none' } },
-        'check': { '0%': { transform: 'scale(.6)' }, '60%': { transform: 'scale(1.15)' }, '100%': { transform: 'scale(1)' } },
+        check: { '0%': { transform: 'scale(.6)' }, '60%': { transform: 'scale(1.15)' }, '100%': { transform: 'scale(1)' } },
       },
       animation: {
         'fade-in': 'fade-in .18s ease-out',

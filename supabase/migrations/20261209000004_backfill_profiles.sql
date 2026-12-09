@@ -48,5 +48,13 @@ begin
   end loop;
 end $$;
 
+-- Ausdrückliche Rechte für angemeldete Nutzer (neue Supabase-Projekte vergeben
+-- sie nicht mehr automatisch). Was jemand sieht, entscheidet weiterhin RLS.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+revoke all on public.untis_connections from authenticated;
+revoke insert, delete on public.profiles, public.families, public.modules from authenticated;
+revoke update on public.modules from authenticated;
+
 -- API-Schema-Cache neu laden, damit die neuen Tabellen sofort erreichbar sind
 notify pgrst, 'reload schema';

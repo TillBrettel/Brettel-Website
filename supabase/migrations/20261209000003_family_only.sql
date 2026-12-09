@@ -62,8 +62,8 @@ begin
     else
       -- erste noch freie Farbe vergeben
       select array_agg(p.color) into v_used from public.profiles p where p.family_id = v_family;
-      select c into v_color from unnest(v_palette) as c
-      where not (c = any (coalesce(v_used, '{}'))) limit 1;
+      select t.c into v_color from unnest(v_palette) with ordinality as t(c, i)
+      where not (t.c = any (coalesce(v_used, '{}'))) order by t.i limit 1;
       v_color := coalesce(v_color, '#3F6FB5');
     end if;
   end if;

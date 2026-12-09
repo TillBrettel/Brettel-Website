@@ -1,7 +1,17 @@
 import { createClient } from '@supabase/supabase-js'
 
-const url = import.meta.env.VITE_SUPABASE_URL
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+// Nur Protokoll + Host verwenden: Zusätze wie „/rest/v1/“ oder ein
+// abschließender Schrägstrich würden sonst zu ungültigen Anfrage-Adressen führen.
+function normalizeUrl(raw) {
+  try {
+    return new URL(raw.trim()).origin
+  } catch {
+    return raw
+  }
+}
+
+const url = import.meta.env.VITE_SUPABASE_URL ? normalizeUrl(import.meta.env.VITE_SUPABASE_URL) : undefined
+const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim()
 
 export const isConfigured = Boolean(url && anonKey && !anonKey.startsWith('dein-'))
 

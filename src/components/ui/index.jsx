@@ -8,7 +8,7 @@ import { errorMessage } from '../../lib/errors'
 // ---------------------------------------------------------------- Button
 const BTN = {
   primary: 'btn-gold font-semibold',
-  secondary: 'bg-white/[0.03] text-ink border border-line-strong hover:border-pine-400 hover:bg-white/[0.06] disabled:text-ink-faint',
+  secondary: 'bg-veil/[0.03] text-ink border border-line-strong hover:border-pine-400 hover:bg-veil/[0.06] disabled:text-ink-faint',
   ghost: 'text-ink-soft hover:bg-ink/5 active:bg-ink/10 disabled:text-ink-faint',
   danger: 'bg-danger-500 text-night font-semibold hover:brightness-110 disabled:opacity-50',
   'danger-ghost': 'text-danger-500 hover:bg-danger-50 disabled:opacity-50',
@@ -108,7 +108,7 @@ export function Toggle({ checked, onChange, disabled, label, description, size =
         className={cn(
           'relative shrink-0 rounded-full transition-colors',
           sm ? 'h-5 w-9' : 'h-6 w-11',
-          checked ? 'bg-pine-500' : 'bg-white/15',
+          checked ? 'bg-pine-500' : 'bg-veil/15',
         )}
       >
         <span className={cn(

@@ -9,7 +9,7 @@ import { useMembers } from '../../context/MembersContext'
 import { usePermissions } from '../../context/PermissionsContext'
 import { useRealtimeQuery } from '../../hooks/useRealtimeQuery'
 import { Avatar, Button, ErrorState, IconButton, PageHeader } from '../../components/ui'
-import { cn, fmt, tint, toISODate } from '../../lib/utils'
+import { cn, fmt, memberInk, tint, toISODate } from '../../lib/utils'
 import { ABSENCE_TYPES, fetchAbsences, fetchEvents } from './api'
 import EventModal from './EventModal'
 
@@ -110,7 +110,7 @@ export default function CalendarPage() {
                   <span className="hidden flex-col gap-0.5 sm:flex">
                     {dayEvents.slice(0, 3).map((e) => (
                       <span key={e.id} className="truncate rounded-md px-1.5 py-0.5 text-[0.6875rem] font-medium leading-4"
-                        style={{ background: tint(byId[e.created_by]?.color ?? '#2F5D50', 0.84), color: byId[e.created_by]?.color }}>
+                        style={{ background: tint(byId[e.created_by]?.color ?? '#2F5D50', 0.84), color: memberInk(byId[e.created_by]?.color ?? '#C9A75E') }}>
                         {!e.all_day && isSameDay(parseISO(e.start_at), day) && <span className="tabular-nums">{fmt(e.start_at, 'HH:mm')} </span>}
                         {e.title}
                       </span>
@@ -140,7 +140,7 @@ export default function CalendarPage() {
             <ul className="mt-4 flex flex-col gap-2">
               {selAbsences.map((a) => (
                 <li key={a.id} className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm" style={{ background: tint(byId[a.profile_id]?.color ?? '#999', 0.88) }}>
-                  <Plane className="h-4 w-4 shrink-0" style={{ color: byId[a.profile_id]?.color }} />
+                  <Plane className="h-4 w-4 shrink-0" style={{ color: memberInk(byId[a.profile_id]?.color ?? '#C9A75E') }} />
                   <span className="min-w-0 flex-1 truncate"><b className="font-medium">{byId[a.profile_id]?.display_name}</b> · {a.title}</span>
                   <span className="text-xs text-ink-muted">{ABSENCE_TYPES[a.type]}</span>
                 </li>

@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useMembers } from '../../context/MembersContext'
 import { Avatar, Badge, Button, ErrorState, Modal, PageHeader, Skeleton } from '../../components/ui'
-import { fmt, tint } from '../../lib/utils'
+import { fmt, memberInk, tint } from '../../lib/utils'
 
 export function nextBirthday(birthday) {
   if (!birthday) return null
@@ -48,7 +48,7 @@ export default function MembersPage() {
                   {m.bio && <p className="mt-3 line-clamp-2 text-sm text-ink-soft">{m.bio}</p>}
                   {bd && (
                     <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-ink-muted">
-                      <Cake className="h-4 w-4" style={{ color: m.color }} />
+                      <Cake className="h-4 w-4" style={{ color: memberInk(m.color) }} />
                       {bd.inDays === 0 ? `Hat heute Geburtstag – ${bd.turns}!` : `${fmt(bd.date, 'd. MMMM')} · in ${bd.inDays} Tagen`}
                     </p>
                   )}

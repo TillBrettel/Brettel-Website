@@ -8,6 +8,7 @@ import { useMembers } from '../../context/MembersContext'
 import { Avatar, IconButton, LoadingBlock } from '../ui'
 import { cn } from '../../lib/utils'
 import Crest from '../brand/Crest'
+import ThemeToggle from '../brand/ThemeToggle'
 
 function NavItem({ to, icon: Icon, label, end, accent, onNavigate }) {
   return (
@@ -17,7 +18,7 @@ function NavItem({ to, icon: Icon, label, end, accent, onNavigate }) {
       onClick={onNavigate}
       className={({ isActive }) => cn(
         'group relative flex items-center gap-3 rounded-xl px-3 py-2 text-[0.9375rem] transition-colors',
-        isActive ? 'bg-pine-100/80 font-medium text-pine-800 ring-1 ring-line-strong' : 'text-ink-soft hover:bg-white/[.04] hover:text-ink',
+        isActive ? 'bg-pine-100/80 font-medium text-pine-800 ring-1 ring-line-strong' : 'text-ink-soft hover:bg-veil/[.04] hover:text-ink',
       )}
     >
       {({ isActive }) => (<>
@@ -58,8 +59,13 @@ function SidebarContent({ onNavigate }) {
         )}
       </nav>
 
-      <div className="mt-4 flex items-center gap-2 rounded-2xl border border-line-strong bg-white/[0.03] p-2">
-        <NavLink to="/profil" onClick={onNavigate} className="flex min-w-0 flex-1 items-center gap-2.5 rounded-xl p-1 hover:bg-white/[0.04]">
+      <div className="mt-4 flex items-center justify-between gap-3 px-2 pb-3">
+        <span className="text-sm text-ink-muted">Design</span>
+        <ThemeToggle />
+      </div>
+
+      <div className="flex items-center gap-2 rounded-2xl border border-line-strong bg-veil/[0.03] p-2">
+        <NavLink to="/profil" onClick={onNavigate} className="flex min-w-0 flex-1 items-center gap-2.5 rounded-xl p-1 hover:bg-veil/[0.04]">
           <Avatar member={me} size={34} />
           <span className="min-w-0">
             <span className="block truncate text-sm font-medium">{me.display_name}</span>
@@ -82,14 +88,15 @@ export default function AppLayout() {
   return (
     <div className="min-h-screen lg:pl-[17rem]">
       {/* Desktop-Sidebar */}
-      <aside className="fixed inset-y-0 left-0 hidden w-[17rem] border-r border-line bg-night/40 px-4 py-5 backdrop-blur lg:block">
+      <aside className="fixed inset-y-0 left-0 hidden w-[17rem] border-r border-line bg-well/40 px-4 py-5 backdrop-blur lg:block">
         <SidebarContent />
       </aside>
 
       {/* Mobile Kopfzeile */}
       <header className="sticky top-0 z-30 flex items-center gap-2 border-b border-line bg-canvas/85 px-3 py-2 backdrop-blur lg:hidden">
         <IconButton icon={Menu} label="Menü öffnen" onClick={() => setOpen(true)} />
-        <Crest size={24} /><span className="font-display text-xl font-semibold">{family?.name}</span>
+        <Crest size={24} /><span className="flex-1 truncate font-display text-xl font-semibold">{family?.name}</span>
+        <ThemeToggle variant="icon" />
       </header>
 
       {/* Mobile Drawer */}

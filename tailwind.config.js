@@ -2,28 +2,25 @@
 // Dunkles Premium-Design: warmes Schwarz, Gold als einziger Akzent,
 // Serifenschrift für Titel. Die Token-Namen bleiben gleich, damit alle
 // Komponenten das Design automatisch übernehmen.
+const v = (name) => `rgb(var(--c-${name}) / <alpha-value>)`
+
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
+      // Alle Farben kommen aus CSS-Variablen (src/index.css): dunkel = Standard,
+      // [data-theme="light"] = helle Variante. So beherrscht jede Komponente beide.
       colors: {
-        night: '#0C0B09',                       // tiefster Grund (Text auf Gold)
-        canvas: '#11100E',                      // Seitenhintergrund
-        surface: '#1B1916',                     // Karten, Eingabefelder, Dialoge
-        ink: {
-          DEFAULT: '#EFE7D6',                   // Elfenbein
-          soft: '#D2C8B4',
-          muted: '#9C9483',
-          faint: '#6E685C',
-        },
-        line: { DEFAULT: 'rgba(201, 167, 94, 0.16)', strong: 'rgba(201, 167, 94, 0.34)' },
-        // „pine“ ist die Akzentskala – jetzt Gold. 50–200 = dunkle Goldtöne für Flächen.
-        pine: {
-          50: '#211D15', 100: '#2B2518', 200: '#463B22', 300: '#77643A', 400: '#A68A50',
-          500: '#C9A75E', 600: '#D3B36D', 700: '#E0C68C', 800: '#ECD9AC', 900: '#F6EACB',
-        },
-        honey: { 100: '#2A2316', 300: '#E6C477', 500: '#D9A642', 700: '#E9CC86' },
-        danger: { 50: '#2B1714', 500: '#E07C6E', 700: '#F2A398' },
+        night: v('night'),      // Text auf Gold, dunkle Bildflächen (in beiden Modi dunkel)
+        canvas: v('canvas'),
+        surface: v('surface'),
+        well: v('well'),        // Eingabefelder, Seitenleiste
+        veil: v('veil'),        // feine Überlagerung (weiß im dunklen, schwarz im hellen Modus)
+        ink: { DEFAULT: v('ink'), soft: v('ink-soft'), muted: v('ink-muted'), faint: v('ink-faint') },
+        line: { DEFAULT: 'var(--line)', strong: 'var(--line-strong)' },
+        pine: Object.fromEntries([50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((k) => [k, v(`gold-${k}`)])),
+        honey: { 100: v('honey-100'), 300: v('honey-300'), 500: v('honey-500'), 700: v('honey-700') },
+        danger: { 50: v('danger-50'), 500: v('danger-500'), 700: v('danger-700') },
       },
       fontFamily: {
         display: ['"Cormorant Garamond"', 'ui-serif', 'Georgia', 'serif'],
@@ -34,8 +31,8 @@ export default {
       },
       borderRadius: { xl: '0.875rem', '2xl': '1.125rem', '3xl': '1.625rem' },
       boxShadow: {
-        lift: '0 1px 0 rgba(255,236,190,.05) inset, 0 18px 40px -24px rgba(0,0,0,.9)',
-        pop: '0 1px 0 rgba(255,236,190,.08) inset, 0 30px 80px -20px rgba(0,0,0,.85)',
+        lift: 'var(--shadow-lift)',
+        pop: 'var(--shadow-pop)',
         gold: '0 10px 30px -12px rgba(201,167,94,.55)',
       },
       keyframes: {

@@ -125,7 +125,7 @@ export default function GalleryPage() {
         {[{ id: 'all', title: 'Alle' }, ...(albums.data ?? [])].map((a) => (
           <button key={a.id} onClick={() => setAlbum(a.id)}
             className={cn('shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors',
-              album === a.id ? 'btn-gold' : 'bg-white/[0.03] text-ink-soft ring-1 ring-line-strong hover:ring-pine-400')}>
+              album === a.id ? 'btn-gold' : 'bg-veil/[0.03] text-ink-soft ring-1 ring-line-strong hover:ring-pine-400')}>
             {a.title}
           </button>
         ))}
@@ -151,7 +151,7 @@ export default function GalleryPage() {
                 {urls[m.storage_path] && (m.media_type === 'video'
                   ? <video src={urls[m.storage_path]} className="h-full w-full object-cover" muted preload="metadata" />
                   : <img src={urls[m.storage_path]} alt={m.caption ?? ''} loading="lazy" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />)}
-                {m.media_type === 'video' && <span className="absolute inset-0 flex items-center justify-center"><span className="rounded-full bg-black/60 p-2.5 text-ink"><Play className="h-5 w-5" /></span></span>}
+                {m.media_type === 'video' && <span className="absolute inset-0 flex items-center justify-center"><span className="rounded-full bg-black/60 p-2.5 text-[#EFE7D6]"><Play className="h-5 w-5" /></span></span>}
               </button>
             ))}
           </div>
@@ -173,8 +173,8 @@ export default function GalleryPage() {
               {current.media_type === 'video'
                 ? <video src={urls[current.storage_path]} controls className="max-h-[60vh] w-full" />
                 : <img src={urls[current.storage_path]} alt={current.caption ?? ''} className="max-h-[60vh] object-contain" />}
-              {viewer > 0 && <IconButton icon={ChevronLeft} label="Vorheriges" onClick={() => setViewer(viewer - 1)} className="absolute left-2 bg-black/60 text-ink hover:bg-black/80" />}
-              {viewer < items.length - 1 && <IconButton icon={ChevronRight} label="Nächstes" onClick={() => setViewer(viewer + 1)} className="absolute right-2 bg-black/60 text-ink hover:bg-black/80" />}
+              {viewer > 0 && <IconButton icon={ChevronLeft} label="Vorheriges" onClick={() => setViewer(viewer - 1)} className="absolute left-2 bg-black/60 text-[#EFE7D6] hover:bg-black/80" />}
+              {viewer < items.length - 1 && <IconButton icon={ChevronRight} label="Nächstes" onClick={() => setViewer(viewer + 1)} className="absolute right-2 bg-black/60 text-[#EFE7D6] hover:bg-black/80" />}
             </div>
             {canEdit && (
               <div className="grid gap-3 sm:grid-cols-[1fr_14rem]">

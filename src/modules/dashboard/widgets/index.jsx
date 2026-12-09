@@ -8,7 +8,7 @@ import { useMembers } from '../../../context/MembersContext'
 import { useToast } from '../../../context/ToastContext'
 import { useRealtimeQuery } from '../../../hooks/useRealtimeQuery'
 import { Avatar, CheckCircle, ErrorState, Skeleton } from '../../../components/ui'
-import { cn, fmt, formatQty, parseItemInput, relativeDay, tint, toISODate } from '../../../lib/utils'
+import { cn, fmt, formatQty, memberInk, parseItemInput, relativeDay, tint, toISODate } from '../../../lib/utils'
 import { fetchTasks, setTaskStatus } from '../../tasks/api'
 import { ABSENCE_TYPES } from '../../calendar/api'
 import { nextBirthday } from '../../members/MembersPage'
@@ -128,7 +128,7 @@ function ShoppingWidget({ className }) {
       {items.length === 0 ? <Empty>Alles da.</Empty> : (
         <ul className="flex flex-wrap gap-1.5">
           {items.slice(0, 12).map((i) => (
-            <li key={i.id} className="rounded-full border border-line bg-white/[0.03] px-2.5 py-1 text-sm">
+            <li key={i.id} className="rounded-full border border-line bg-veil/[0.03] px-2.5 py-1 text-sm">
               {i.name}{i.quantity != null && <span className="text-ink-muted"> {formatQty(i.quantity)} {i.unit}</span>}
             </li>
           ))}
@@ -188,7 +188,7 @@ function AbsencesWidget({ className }) {
                   <span className="line-clamp-1 text-sm font-medium">{m?.display_name} · {a.title}</span>
                   <span className="text-xs text-ink-muted">{now ? `bis ${fmt(a.end_date, 'd. MMM')}` : `ab ${relativeDay(a.start_date)}`} · {ABSENCE_TYPES[a.type]}</span>
                 </span>
-                {now && <Plane className="h-4 w-4" style={{ color: m?.color }} aria-label="gerade unterwegs" />}
+                {now && <Plane className="h-4 w-4" style={{ color: memberInk(m?.color ?? '#C9A75E') }} aria-label="gerade unterwegs" />}
               </li>
             )
           })}
@@ -211,7 +211,7 @@ function FamilyWidget({ className }) {
         <ul className="flex flex-col gap-2">
           {birthdays.slice(0, 3).map(({ m, b }) => (
             <li key={m.id} className="flex items-center gap-2 text-sm">
-              <Cake className="h-4 w-4" style={{ color: m.color }} />
+              <Cake className="h-4 w-4" style={{ color: memberInk(m.color) }} />
               <span className="flex-1">{m.display_name} wird {b.turns}</span>
               <span className="text-ink-muted">{b.inDays === 0 ? 'heute!' : `in ${b.inDays} T.`}</span>
             </li>

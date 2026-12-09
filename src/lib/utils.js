@@ -28,14 +28,17 @@ export function greeting(date = new Date()) {
 export const initials = (name = '') =>
   name.trim().split(/\s+/).slice(0, 2).map((p) => p[0]?.toUpperCase()).join('') || '?'
 
-/** Mitgliederfarbe als dunkle, leicht getönte Fläche (für Chips und Zeilen) */
+/**
+ * Mitgliederfarbe als dezente Fläche. Wird per CSS color-mix mit der
+ * aktuellen Kartenfarbe gemischt – passt sich so automatisch an Hell/Dunkel an.
+ */
 export function tint(hex, amount = 0.88) {
-  const n = parseInt(hex.slice(1), 16)
-  const base = [27, 25, 22] // surface
-  const strength = Math.max(0.12, (1 - amount) * 1.4)
-  const mix = (c, b) => Math.round(b + (c - b) * strength)
-  return `rgb(${mix(n >> 16, base[0])}, ${mix((n >> 8) & 255, base[1])}, ${mix(n & 255, base[2])})`
+  const pct = Math.round(Math.max(0.12, (1 - amount) * 1.4) * 100)
+  return `color-mix(in srgb, ${hex} ${pct}%, rgb(var(--c-surface)))`
 }
+
+/** Mitgliederfarbe als Textfarbe – im hellen Modus abgedunkelt, damit sie lesbar bleibt */
+export const memberInk = (hex) => `color-mix(in srgb, ${hex} var(--member-strength), rgb(var(--c-ink)))`
 
 function shade(hex, f) {
   const n = parseInt(hex.slice(1), 16)

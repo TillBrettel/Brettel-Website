@@ -1,5 +1,6 @@
 import { CalendarDays, CircleCheck, ShoppingCart, User, Users, UtensilsCrossed } from 'lucide-react'
 import Crest from '../../components/brand/Crest'
+import ThemeToggle from '../../components/brand/ThemeToggle'
 import { FAMILY_NAME, TAGLINE } from '../../lib/brand'
 import { coin } from '../../lib/utils'
 
@@ -76,7 +77,8 @@ export default function AuthShell({ children }) {
       </section>
 
       {/* Rechte Seite: Anmeldekarte */}
-      <section className="flex items-center justify-center px-5 py-12 sm:px-10">
+      <section className="relative flex items-center justify-center px-5 py-16 sm:px-10">
+        <div className="absolute right-5 top-5 sm:right-8 sm:top-8"><ThemeToggle /></div>
         <div className="panel w-full max-w-[26rem] rounded-3xl px-7 py-10 sm:px-10">
           <div className="flex flex-col items-center text-center">
             <Crest size={76} />

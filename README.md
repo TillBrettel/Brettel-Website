@@ -78,11 +78,16 @@ Die globale Aktivierung ist Voraussetzung: Eine individuelle Freigabe bei global
 - Storage-Pfade beginnen mit der `family_id`. Uploads in fremde Familienordner werden abgelehnt.
 - Deaktivierte Konten können sich anmelden, sehen aber keine Daten.
 
-**Konten anlegen**
+**Konten anlegen – nur für die eigene Familie**
 
-- *Familie gründen:* Registrierung ohne Code legt eine neue Familie an; die Person wird Host.
-- *Einladung:* Der Host erstellt unter Verwaltung → Mitglieder eine Einladung. Die Person registriert sich mit Code **und** der eingeladenen E-Mail-Adresse.
-- *Direkt anlegen:* Der Host vergibt ein Startpasswort (Edge Function `admin-users`, Service Role nur serverseitig).
+Es gibt keine Selbstregistrierung. Zugang hat nur, wen der Host anlegt:
+
+- *Supabase-Dashboard:* Authentication → Users → **Add user → Create new user** (E-Mail, Passwort, „Auto Confirm User“ an). Das Konto landet automatisch als erwachsenes Mitglied in der Familie; Name, Rolle und Typ passt der Host danach in der App unter Verwaltung → Mitglieder an.
+- *In der App:* Verwaltung → Mitglieder → **Konto anlegen** (Edge Function `admin-users`).
+
+Der allererste Nutzer einer leeren Datenbank gründet die Familie und wird Host.
+
+**Pflicht im Dashboard:** Authentication → Sign In / Providers → **„Allow new users to sign up“ ausschalten.** Erst damit ist die Registrierung auch serverseitig gesperrt – das Entfernen des Formulars allein reicht nicht.
 
 ---
 

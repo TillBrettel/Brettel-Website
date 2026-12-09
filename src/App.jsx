@@ -10,7 +10,6 @@ import { MODULES } from './lib/modules'
 import { isConfigured } from './lib/supabase'
 import { Button, ErrorState } from './components/ui'
 import LoginPage from './pages/auth/LoginPage'
-import RegisterPage from './pages/auth/RegisterPage'
 import SetupPage from './pages/SetupPage'
 
 const AdminPage = lazy(() => import('./pages/admin/AdminPage'))
@@ -62,7 +61,7 @@ export default function App() {
           <Suspense fallback={<FullscreenLoader />}>
             <Routes>
               <Route path="/login" element={<RedirectIfAuthed><LoginPage /></RedirectIfAuthed>} />
-              <Route path="/registrieren" element={<RedirectIfAuthed><RegisterPage /></RedirectIfAuthed>} />
+              <Route path="/registrieren" element={<Navigate to="/login" replace />} />
               <Route path="/*" element={<RequireAuth><AuthedApp /></RequireAuth>} />
             </Routes>
           </Suspense>

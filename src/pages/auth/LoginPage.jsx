@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { Button, Input } from '../../components/ui'
 import { errorMessage } from '../../lib/errors'
@@ -35,8 +35,7 @@ export default function LoginPage() {
       </form>
 
       <p className="mt-8 text-sm text-ink-muted">
-        Noch kein Konto?{' '}
-        <Link to="/registrieren" className="font-medium text-pine-600 hover:underline">Familie gründen oder Einladung annehmen</Link>
+        Kein Zugang? Konten vergibt der Host der Familie.
       </p>
 
       {import.meta.env.DEV && (

@@ -1,13 +1,12 @@
 import { useState } from 'react'
-import { Copy, KeyRound, MailPlus, Trash2, UserPlus, X } from 'lucide-react'
+import { KeyRound, Pencil, Trash2, UserPlus } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useMembers } from '../../context/MembersContext'
 import { useToast } from '../../context/ToastContext'
-import { useRealtimeQuery } from '../../hooks/useRealtimeQuery'
 import { invokeFunction, supabase } from '../../lib/supabase'
-import { fmt, MEMBER_COLORS } from '../../lib/utils'
+import { MEMBER_COLORS } from '../../lib/utils'
 import {
-  Avatar, Badge, Button, ConfirmModal, EmptyState, Field, IconButton, Input, Modal, Segmented, Select, Toggle,
+  Avatar, Badge, Button, ConfirmModal, Field, IconButton, Input, Modal, Segmented, Select, Toggle,
 } from '../../components/ui'
 
 const EMPTY = { display_name: '', email: '', password: '', member_type: 'adult', role: 'member', color: MEMBER_COLORS[1] }
@@ -16,18 +15,15 @@ export default function MembersTab() {
   const { profile, family, refreshProfile } = useAuth()
   const { members, reload } = useMembers()
   const toast = useToast()
-  const [modal, setModal] = useState(null) // 'account' | 'invite'
+  const [modal, setModal] = useState(null) // 'account'
+  const [nameFor, setNameFor] = useState(null)
+  const [newName, setNewName] = useState('')
   const [form, setForm] = useState(EMPTY)
   const [busy, setBusy] = useState(false)
   const [pwFor, setPwFor] = useState(null)
   const [newPw, setNewPw] = useState('')
   const [deleteFor, setDeleteFor] = useState(null)
   const [familyName, setFamilyName] = useState(family?.name ?? '')
-
-  const invites = useRealtimeQuery(
-    () => supabase.from('invitations').select('*').is('accepted_at', null).order('created_at', { ascending: false }),
-    { tables: [], deps: [] },
-  )
 
   async function updateMember(id, patch, msg) {
     const { error } = await supabase.from('profiles').update(patch).eq('id', id)
@@ -50,19 +46,9 @@ export default function MembersTab() {
     e.preventDefault()
     setBusy(true)
     try {
-      if (modal === 'account') {
-        await invokeFunction('admin-users', { action: 'create', ...form })
-        toast.success(`Konto für ${form.display_name} angelegt`)
-        reload()
-      } else {
-        const { data, error } = await supabase.from('invitations').insert({
-          family_id: profile.family_id, email: form.email.trim().toLowerCase(), display_name: form.display_name.trim(),
-          member_type: form.member_type, role: form.role, color: form.color, created_by: profile.id,
-        }).select().single()
-        if (error) throw error
-        toast.success(`Einladung erstellt – Code ${data.code}`)
-        invites.reload()
-      }
+      await invokeFunction('admin-users', { action: 'create', ...form })
+      toast.success(`Konto für ${form.display_name} angelegt`)
+      reload()
       setModal(null)
       setForm(EMPTY)
     } catch (err) {
@@ -101,10 +87,11 @@ export default function MembersTab() {
     }
   }
 
-  async function revokeInvite(id) {
-    const { error } = await supabase.from('invitations').delete().eq('id', id)
-    if (error) return toast.error(error)
-    invites.reload()
+  async function saveName(e) {
+    e.preventDefault()
+    if (!newName.trim()) return toast.error('Bitte gib einen Namen ein.')
+    await updateMember(nameFor.id, { display_name: newName.trim() }, 'Name geändert')
+    setNameFor(null)
   }
 
   return (
@@ -118,7 +105,6 @@ export default function MembersTab() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
           <h2 className="text-lg font-semibold">Mitglieder</h2>
           <div className="flex gap-2">
-            <Button variant="secondary" size="sm" icon={MailPlus} onClick={() => { setForm(EMPTY); setModal('invite') }}>Einladen</Button>
             <Button size="sm" icon={UserPlus} onClick={() => { setForm(EMPTY); setModal('account') }}>Konto anlegen</Button>
           </div>
         </div>
@@ -147,6 +133,7 @@ export default function MembersTab() {
                   <option value="adult">Erwachsen</option>
                   <option value="child">Kind</option>
                 </select>
+                <IconButton icon={Pencil} label="Namen ändern" size="sm" onClick={() => { setNameFor(m); setNewName(m.display_name) }} />
                 {m.id !== profile.id && (<>
                   <Toggle size="sm" checked={m.is_active} label={`${m.display_name} aktiv`}
                     onChange={(v) => updateMember(m.id, { is_active: v }, v ? 'Konto aktiviert' : 'Konto deaktiviert – Anmeldung bleibt möglich, Zugriff auf Daten nicht')} />
@@ -159,40 +146,19 @@ export default function MembersTab() {
         </ul>
       </section>
 
-      <section className="panel">
-        <h2 className="border-b border-line px-5 py-4 text-lg font-semibold">Offene Einladungen</h2>
-        {(invites.data ?? []).length === 0 ? (
-          <EmptyState className="py-8" title="Keine offenen Einladungen" text="Mit einer Einladung registriert sich die Person selbst – mit Code und ihrer E-Mail-Adresse." />
-        ) : (
-          <ul className="divide-y divide-line">
-            {invites.data.map((i) => (
-              <li key={i.id} className="flex flex-wrap items-center gap-3 px-5 py-3">
-                <span className="h-3 w-3 rounded-full" style={{ background: i.color }} />
-                <div className="min-w-0 flex-1">
-                  <p className="font-medium">{i.display_name} <span className="font-normal text-ink-muted">· {i.email}</span></p>
-                  <p className="text-xs text-ink-muted">gültig bis {fmt(i.expires_at, 'd. MMM yyyy')}</p>
-                </div>
-                <button onClick={() => { navigator.clipboard?.writeText(i.code); toast.success('Code kopiert') }}
-                  className="inline-flex items-center gap-2 rounded-lg bg-canvas px-3 py-1.5 font-mono text-sm tracking-wider hover:bg-line">
-                  {i.code} <Copy className="h-3.5 w-3.5 text-ink-muted" />
-                </button>
-                <IconButton icon={X} label="Einladung zurückziehen" size="sm" onClick={() => revokeInvite(i.id)} />
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      <p className="px-1 text-sm text-ink-muted">
+        Neue Mitglieder legst du hier über „Konto anlegen“ an oder im Supabase-Dashboard unter Authentication → Users.
+        Im Dashboard angelegte Konten erscheinen automatisch als erwachsenes Mitglied – Rolle, Typ und Namen passt du hier an.
+      </p>
 
       <Modal
         open={Boolean(modal)}
         onClose={() => setModal(null)}
-        title={modal === 'account' ? 'Konto anlegen' : 'Mitglied einladen'}
-        description={modal === 'account'
-          ? 'Du vergibst ein Startpasswort. Das Mitglied kann es später im Profil ändern.'
-          : 'Die Person registriert sich selbst unter „Einladung annehmen“ mit dem Code.'}
+        title="Konto anlegen"
+        description="Du vergibst ein Startpasswort. Das Mitglied kann es später im Profil ändern."
         footer={<>
           <Button variant="ghost" onClick={() => setModal(null)}>Abbrechen</Button>
-          <Button type="submit" form="member-form" loading={busy}>{modal === 'account' ? 'Konto anlegen' : 'Einladung erstellen'}</Button>
+          <Button type="submit" form="member-form" loading={busy}>Konto anlegen</Button>
         </>}
       >
         <form id="member-form" onSubmit={submitAccount} className="flex flex-col gap-4">
@@ -200,9 +166,7 @@ export default function MembersTab() {
             <Input label="Name" value={form.display_name} onChange={(e) => setForm({ ...form, display_name: e.target.value })} required />
             <Input label="E-Mail" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
           </div>
-          {modal === 'account' && (
-            <Input label="Startpasswort" type="text" autoComplete="off" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} hint="Mindestens 8 Zeichen." />
-          )}
+          <Input label="Startpasswort" type="text" autoComplete="off" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} hint="Mindestens 8 Zeichen." />
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Typ">
               <Segmented value={form.member_type} onChange={(v) => setForm({ ...form, member_type: v })}
@@ -228,6 +192,13 @@ export default function MembersTab() {
         footer={<><Button variant="ghost" onClick={() => setPwFor(null)}>Abbrechen</Button><Button type="submit" form="pw-form" loading={busy}>Setzen</Button></>}>
         <form id="pw-form" onSubmit={setPassword}>
           <Input label="Neues Passwort" type="text" autoComplete="off" value={newPw} onChange={(e) => setNewPw(e.target.value)} hint="Mindestens 8 Zeichen." />
+        </form>
+      </Modal>
+
+      <Modal open={Boolean(nameFor)} onClose={() => setNameFor(null)} title="Namen ändern" size="sm"
+        footer={<><Button variant="ghost" onClick={() => setNameFor(null)}>Abbrechen</Button><Button type="submit" form="name-form">Speichern</Button></>}>
+        <form id="name-form" onSubmit={saveName}>
+          <Input label="Name" value={newName} onChange={(e) => setNewName(e.target.value)} maxLength={60} />
         </form>
       </Modal>
 

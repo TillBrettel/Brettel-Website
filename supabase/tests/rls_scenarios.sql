@@ -92,23 +92,22 @@ do $$ begin insert into task_assignees(task_id, profile_id) values ('b0000000-00
 exception when others then raise notice 'PASS Nur Ersteller/Host weisen zu'; end $$;
 
 reset role;
--- 13) Neue Familie per Signup + Einladung
+-- 13) Nur eine Familie: im Dashboard angelegte Nutzer landen in der bestehenden Familie
 insert into auth.users (id, email, raw_user_meta_data, raw_app_meta_data)
-values ('e0000000-0000-4000-8000-000000000001', 'kim@andere.test', '{"display_name":"Kim","family_name":"Familie Ota"}', '{}');
+values ('e0000000-0000-4000-8000-000000000001', 'oma.ingrid@familie.test', '{"role":"host","family_name":"Fremde Familie"}', '{}');
+select pg_temp.expect((select count(*) from families) = 1, 'Keine zweite Familie entsteht');
+select pg_temp.expect((select family_id from profiles where id='e0000000-0000-4000-8000-000000000001') = 'f0000000-0000-4000-8000-000000000001', 'Neuer Nutzer ist in der Familie');
+select pg_temp.expect((select role from profiles where id='e0000000-0000-4000-8000-000000000001') = 'member', 'user_metadata.role wird ignoriert (kein Host)');
+select pg_temp.expect((select display_name from profiles where id='e0000000-0000-4000-8000-000000000001') = 'Oma', 'Name aus E-Mail abgeleitet');
+-- Konto anlegen über die App (Einladung mit Code, nur Host)
 set role authenticated;
-set request.jwt.claim.sub = 'e0000000-0000-4000-8000-000000000001';
-select pg_temp.expect(is_host(), 'Neue Familie: Gründerin ist Host');
-select pg_temp.expect((select count(*) from profiles) = 1, 'Neue Familie sieht keine fremden Profile');
-select pg_temp.expect((select count(*) from tasks) = 0, 'Neue Familie sieht keine fremden Aufgaben');
-insert into invitations(family_id, email, display_name, member_type, code) values (current_family_id(), 'jo@andere.test', 'Jo', 'child', 'ABCDEF1234');
+set request.jwt.claim.sub = :'THOMAS';
+do $$ begin insert into invitations(family_id, email, display_name) values (current_family_id(), 'x@y.de', 'X'); raise notice 'FAIL Mitglied legt Einladung an';
+exception when others then raise notice 'PASS Nur der Host legt Konten/Einladungen an'; end $$;
+set request.jwt.claim.sub = :'ANNA';
+insert into invitations(family_id, email, display_name, member_type, code) values (current_family_id(), 'jo@familie.test', 'Jo', 'child', 'ABCDEF1234');
 reset role;
-do $$ begin insert into auth.users (id, email, raw_user_meta_data, raw_app_meta_data) values (gen_random_uuid(), 'jo@andere.test', '{"invite_code":"FALSCH"}', '{}'); raise notice 'FAIL falscher Code';
-exception when others then raise notice 'PASS falscher Einladungscode abgelehnt'; end $$;
-do $$ begin insert into auth.users (id, email, raw_user_meta_data, raw_app_meta_data) values (gen_random_uuid(), 'hacker@x.test', '{"invite_code":"ABCDEF1234"}', '{}'); raise notice 'FAIL fremde Mail';
-exception when others then raise notice 'PASS Code mit falscher E-Mail abgelehnt'; end $$;
-insert into auth.users (id, email, raw_user_meta_data, raw_app_meta_data) values ('e0000000-0000-4000-8000-000000000002', 'jo@andere.test', '{"invite_code":"abcdef1234"}', '{}');
-select pg_temp.expect((select family_id from profiles where id='e0000000-0000-4000-8000-000000000002') = (select family_id from profiles where id='e0000000-0000-4000-8000-000000000001')
-  and (select member_type from profiles where id='e0000000-0000-4000-8000-000000000002') = 'child', 'Einladung angenommen, richtige Familie und Typ');
--- user_metadata.family_id darf NICHT in fremde Familie führen
-insert into auth.users (id, email, raw_user_meta_data, raw_app_meta_data) values ('e0000000-0000-4000-8000-000000000003', 'evil@x.test', '{"family_id":"f0000000-0000-4000-8000-000000000001"}', '{}');
-select pg_temp.expect((select family_id from profiles where id='e0000000-0000-4000-8000-000000000003') <> 'f0000000-0000-4000-8000-000000000001', 'user_metadata.family_id wird ignoriert');
+do $$ begin insert into auth.users (id, email, raw_user_meta_data, raw_app_meta_data) values (gen_random_uuid(), 'jo@familie.test', '{"invite_code":"FALSCH"}', '{}'); raise notice 'FAIL falscher Code';
+exception when others then raise notice 'PASS falscher Code abgelehnt'; end $$;
+insert into auth.users (id, email, raw_user_meta_data, raw_app_meta_data) values ('e0000000-0000-4000-8000-000000000002', 'jo@familie.test', '{"invite_code":"abcdef1234"}', '{}');
+select pg_temp.expect((select member_type from profiles where id='e0000000-0000-4000-8000-000000000002') = 'child', 'Vom Host angelegtes Konto hat den gewählten Typ');

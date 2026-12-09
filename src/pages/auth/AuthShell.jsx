@@ -32,7 +32,7 @@ export default function AuthShell({ title, subtitle, children }) {
 
         <div className="max-w-md">
           <p className="font-display text-[2.5rem] font-semibold leading-[1.05]">
-            Ein Ort für alles, was eure Familie organisiert.
+            Ein Ort für alles, was unsere Familie organisiert.
           </p>
           <p className="mt-4 text-pine-100/80">
             Termine, Aufgaben, Einkauf und Essen – jedes Mitglied mit eigenem Konto und eigener Farbe.
